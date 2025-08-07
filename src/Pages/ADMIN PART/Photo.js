@@ -16,29 +16,6 @@ import { Button, CardActionArea, CardActions } from '@mui/material';
 import Popup from './Popup';
 import { IoMdAdd } from 'react-icons/io';
 
-let data = [      
-           {
-            src:img1,
-            title:"jfjjbf fjnfvn fjgnenreg rgnerjnej"
-           },
-           {
-            src:img2,
-            title:"jfjjbf fjnfvn fjgnenreg rgnerjnej"
-           },
-           {
-            src:img3,
-            title:"jfjjbf fjnfvn fjgnenreg rgnerjnej"
-           },
-           {
-            src:img4,
-            title:"jfjjbf fjnfvn fjgnenreg rgnerjnej"
-           },
-           {
-            src:img1,
-            title:"jfjjbf fjnfvn fjgnenreg rgnerjnej"
-           },
-]
-
 const Photo = () => {
    const [isCreate,setIsCreate] = useState(false);
    const [isEdit,setIsEdit] = useState(false);
@@ -47,12 +24,11 @@ const Photo = () => {
    const [loading,setLoading] = useState(false);
    const [deletedata,setDeleteData] = useState('');
    const [isDeletePopup,setIsDeletePopup] = useState(false);
-   
 
+  //  useEffect(()=>{
+  //    getallphotos();
+  //  },[])
 
-   useEffect(()=>{
-    getallphotos();
-   },[])
    const getallphotos = async()=>{
     setLoading(true);
     let AllPhotos = await GetAllPhotoHandler(null);
@@ -62,9 +38,7 @@ const Photo = () => {
    }
 
    const DeleteHandler = async (id) => {
-    
     let data = { id:id };
-
   
     const response = await DeleteGalleryAPIHandler(data);
     getallphotos();
@@ -75,19 +49,17 @@ const Photo = () => {
    const handler = ()=>{
     setIsCreate(!isCreate);
    }
+   
    const Edithandler = ()=>{
     setIsEdit(!isEdit);
    }
+
    const handleDeletemodel = (action)=>{
     if(action === true){
      DeleteHandler(deletedata);
     }
     setIsDeletePopup(false);
   }
-
-   
- 
-   
 
   return (
     <div className='fixed top-0 bottom-0 left-0 right-0 bg-white z-50'>
@@ -140,7 +112,6 @@ const Photo = () => {
                              <div className='col-span-6 text-end'><button className='bg-red-500 px-2 py-1 rounded text-white' onClick={()=>{DeleteHandler(item._id)}}>Delete</button></div>
                              <div className='col-span-6 text-start'><button className='bg-green-500 px-2 py-1 rounded text-white' onClick={()=>{setEditData(item);Edithandler()}}>Edit</button></div>                            
                         </div>
-                      
                  </div>
              </div>)}
           </div> */}

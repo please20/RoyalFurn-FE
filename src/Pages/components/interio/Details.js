@@ -212,8 +212,7 @@ return (
 
     <WhyRoyal/>
 
-    <ClientPrev moduleName="Interio" title="The voice of our clients echoes in their 
-     testimonials." />
+    <ClientPrev moduleName="Interio" title="The voice of our clients echoes in their testimonials." />
 
     <StepFive  link="interio" title="Five steps to your dream home!" subtitle="Looking to design your home interiors? Here’s how you can get started." />
     

@@ -265,8 +265,7 @@ export default function Details() {
     </Container>
     <WhyRoyal/>
     {/* <ClientPrev title="Let our clients tell their story" /> */}
-    <ClientPrev moduleName="Modular" title="The voice of our clients echoes in their 
-testimonials." />
+    <ClientPrev moduleName="Modular" title="The voice of our clients echoes in their testimonials." />
     <Prev moduleName="Modular"/>    
     <div className='px-3 mt-20 lg:mt-40'>
       <Touch image={modt} />

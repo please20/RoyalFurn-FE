@@ -11,7 +11,7 @@ import {
   } from "@material-tailwind/react";
 
 import subs from "../../../assets/image/bg/living.webp"
-import { RegisterContact } from "../../../API/APIS";
+import { addContact } from "../../../API/firebaseContactAPI";
 import React ,{ Fragment, useState, useEffect } from "react";
 import { MdOutlineError } from "react-icons/md";
 import { Link, useLocation } from 'react-router-dom';
@@ -50,36 +50,34 @@ import { Link, useLocation } from 'react-router-dom';
     setCategory(categoryValue);
   }, [location.pathname]);
 
-  const HandleContact = async (e)=>{
-         e.preventDefault();
+const HandleContact = async (e) => {
+  e.preventDefault();
 
-              let data = {
-                Name: name,
-                Email: email,
-                MobileNo: mobileNo,
-                Pincode: pincode,
-                Category: category,
-              };
-              console.log(data)
-              let result= await RegisterContact(data);
-              console.log("result",result);
-              setIsRegister(result.isRegistered)
-              if(result.isRegistered){
-                   setEmail('');
-                   setMobileNo('');
-                   setName('');
-                   setPincode('');
-                   setMessage('');
-                   handlealertOpen();
-              }
-              else{
-                 setMessage(result.message);
-                 setTimeout(()=>{
-                  setMessage('');
-                 },3000)
-              }
-        
+  let data = {
+    Name: name,
+    Email: email,
+    MobileNo: mobileNo,
+    Pincode: pincode,
+    Category: category,
+  };
+
+  const result = await addContact(data);
+  console.log("result", result);
+
+  if (result.success) {
+    setEmail('');
+    setMobileNo('');
+    setName('');
+    setPincode('');
+    setMessage('');
+    handlealertOpen();
+  } else {
+    setMessage(result.message || "Something went wrong");
+    setTimeout(() => {
+      setMessage('');
+    }, 3000);
   }
+};
 
     return (
       <Fragment>

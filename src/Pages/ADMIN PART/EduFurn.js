@@ -8,9 +8,9 @@ const EduFurn = () => {
   const [photos,setPhotos] = useState(false);
   const [loading,setLoading] = useState(false);
 
-  useEffect(()=>{
-    getallphotos();
-   },[])
+  // useEffect(()=>{
+  //   getallphotos();
+  //  },[])
    const getallphotos = async()=>{
     setLoading(true);
     let AllPhotos = await GetAllModulesPhotoHandler("EduFurn",null);

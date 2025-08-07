@@ -19,9 +19,6 @@ import { Button, CardActionArea, CardActions } from '@mui/material';
 import { IoMdAdd } from 'react-icons/io';
 import Popup from './Popup';
 
-
-
-
 const DisplayDesignIdeas = () => {
    const [isCreate,setIsCreate] = useState(false);
    const [isEdit,setIsEdit] = useState(false);
@@ -45,10 +42,10 @@ const DisplayDesignIdeas = () => {
      else if(Tab === "Shopfit")
      type="Shopfit";
 
-     useEffect(()=>{
-      GetBlogsByModule(Tab)
-    },[Tab])
-    
+    //  useEffect(()=>{
+    //   GetBlogsByModule(Tab)
+    // },[Tab])
+
     useEffect(()=>{
       getallphotos();
      },[Tab])

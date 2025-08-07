@@ -15,7 +15,7 @@ import ExpandCircleDownIcon from '@mui/icons-material/ExpandCircleDown';
 import img from "../../assets/image/bg/homediv.webp"
 import YoutubePlayer from 'react-youtube-player';
 import quote from "../../assets/image/Logo/quote.webp";
-import { GetallYoutubeVideos } from "../../API/APIS";
+import { getAllYoutubeVideos } from "../../API/firebaseVideoAPI";
 
 let data = [
   {
@@ -51,7 +51,6 @@ let data = [
 ]
 export const ClientPrev = (props) => {
   const [allVideos,setAllVideos] = useState([]);
-  
 
   useEffect(()=>{
     GetAllVideos()
@@ -90,8 +89,10 @@ export const ClientPrev = (props) => {
   };
 
   const GetAllVideos = async ()=>{
-        let data = await GetallYoutubeVideos(props.moduleName);
-        setAllVideos(data.data);
+    let result = await getAllYoutubeVideos(props.moduleName);
+    if (result.success) {
+      setAllVideos(result.data);
+    }
   } 
 
   console.log("videos",allVideos);

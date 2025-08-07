@@ -6,9 +6,9 @@ import DisplayPart from './DisplayPart';
 const Shopfit = () => {
   const [photos,setPhotos] = useState(false);
 
-  useEffect(()=>{
-    getallphotos();
-   },[])
+  // useEffect(()=>{
+  //   getallphotos();
+  //  },[])
 
    const getallphotos = async()=>{
     let AllPhotos = await GetAllModulesPhotoHandler("Shopfit",null);

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Admin } from './Admin'
-import { DeleteContact, GetAllContacts } from '../../API/APIS';
+// import { DeleteContact, GetAllContacts } from '../../API/APIS';
+import { deleteContact, getAllContacts } from '../../API/firebaseContactAPI';
 import FrontPage from '../components/commercial/FrontPage';
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
@@ -20,19 +21,22 @@ const Contact = () => {
          GetAllContactHandler();
     },[])
 
-    const GetAllContactHandler = async () => {
-      setLoading(true);
-      let result = await GetAllContacts();
-      // Sort contacts from newest to oldest based on createdAt
-      const sortedContacts = result.data.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-      setContactlist(sortedContacts);
-      setLoading(false);
-    };
+const GetAllContactHandler = async () => {
+  setLoading(true);
+  const res = await getAllContacts();
+  console.log("RES", res); 
+  if (res.success) {
+    const sortedContacts = res.data.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    setContactlist(sortedContacts);
+  }
+  setLoading(false);
+};
 
-    const DeleteContactHandler = async(id)=>{
-        let result= await DeleteContact(id);
-        GetAllContactHandler();
-    }
+const DeleteContactHandler = async(id)=>{
+  await deleteContact(id);
+  GetAllContactHandler();
+};
+
     const handleDeletemodel = (action)=>{
       if(action === true){
         DeleteContactHandler(deletedata);
@@ -58,7 +62,6 @@ const Contact = () => {
          <div className='grid grid-cols-12 gap-[10px] overflow-y-scroll pb-20 px-4 h-[80vh]'>
              {contactlist.length > 0 && contactlist?.map(item=>
               <div className='col-span-12 md:col-span-6 lg:col-span-4'>
-
                  <Card variant="outlined">
                  <CardContent>
                  <Typography variant="h5" component="div">
@@ -81,9 +84,8 @@ const Contact = () => {
                   null
                    }
                   <Typography sx={{ fontSize: 14 }} color="text.secondary" gutterBottom>
-                  Created Time : {new Date(item.createdAt).toLocaleString()}
+                    Created Time : {item.createdAt?.toDate().toLocaleString()}
                   </Typography>
-                 
                 </CardContent>
                 <CardActions>
                   <Button size="small" color='warning' onClick={()=>{setIsDeletePopup(true);setDeleteData(item._id)}}>Delete</Button>
